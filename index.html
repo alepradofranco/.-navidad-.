@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navidad Elegante</title>
+
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Fondo general */
+        body {
+            margin: 0;
+            background: linear-gradient(#0a0a0a, #1a1a1a, #0a0a0a);
+            font-family: 'Montserrat', sans-serif;
+            color: #f5f5f5;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor principal */
+        .contenedor {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Tarjeta elegante */
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+            animation: aparecer 1.5s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #f8e9c6;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #e6d8b9;
+            line-height: 1.6;
+        }
+
+        .linea {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, gold, transparent);
+            margin: 20px auto;
+        }
+
+        /* Árbol navideño */
+        .arbol {
+            margin: 0 auto;
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 120px solid #0f8a0f;
+            position: relative;
+            animation: brillo 3s infinite alternate;
+        }
+
+        .arbol::before {
+            content: "";
+            position: absolute;
+            top: -90px;
+            left: -60px;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 90px solid #0f8a0f;
+        }
+
+        .arbol::after {
+            content: "";
+            position: absolute;
+            top: -160px;
+            left: -40px;
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid #0f8a0f;
+        }
+
+        @keyframes brillo {
+            from { filter: drop-shadow(0 0 5px gold); }
+            to { filter: drop-shadow(0 0 20px gold); }
+        }
+
+        /* Tronco */
+        .tronco {
+            width: 40px;
+            height: 50px;
+            background: #5a3b1e;
+            margin: 0 auto;
+            border-radius: 5px;
+        }
+
+        /* Nieve */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1rem;
+            opacity: 0.8;
+            animation: caer linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh);
+                opacity: 0.2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+        <div class="tarjeta">
+            <h1 id="titulo"></h1>
+            <div class="linea"></div>
+            <p id="mensaje"></p>
+            <div class="linea"></div>
+        </div>
+
+        <div class="arbol"></div>
+        <div class="tronco"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
